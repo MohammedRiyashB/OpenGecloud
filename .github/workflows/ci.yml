@@ -1,6 +1,6 @@
 name: OpenGecloud CI
 
-on:
+'on':
   push:
     branches: [main]
   pull_request:
@@ -12,7 +12,9 @@ permissions:
 
 jobs:
   core-and-shell:
-    runs-on: ubuntu-24.04
+    name: Build and validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -30,15 +32,12 @@ jobs:
         run: |
           node --check tizen/app/js/platform.js
           node --check tizen/app/js/app.js
+          node --check tizen/app/js/wasm-loader.js
 
       - name: Validate WGT manifest
         run: python3 -c "import xml.etree.ElementTree as ET; ET.parse('tizen/app/config.xml'); print('config.xml: valid XML')"
 
-      - name: Validate shell script
-        run: sh -n scripts/package-tizen.sh
-
-      - name: Upload source package
-        uses: actions/upload-artifact@v4
-        with:
-          name: OpenGecloud-Tizen-shell-source
-          path: tizen/app/
+      - name: Validate packaging scripts
+        run: |
+          sh -n scripts/package-tizen.sh
+          sh -n scripts/build-tizen-wasm.sh
