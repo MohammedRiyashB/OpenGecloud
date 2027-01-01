@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'">
+    <title>OpenGecloud</title>
+    <link rel="stylesheet" href="css/app.css">
+    <script src="js/platform.js"></script>
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+    <main class="stage" role="application" aria-label="OpenGecloud cloud gaming client">
+        <header class="topbar">
+            <div class="brand"><span class="brand-mark">O</span><span>OpenGecloud</span></div>
+            <div class="platform-chip" id="platform-chip">TIZEN CLIENT</div>
+        </header>
+        <section class="hero">
+            <p class="eyebrow">TV CLOUD GAMING CLIENT</p>
+            <h1>One screen.<br><span>Your game library.</span></h1>
+            <p class="intro">A dedicated TV client shell designed for low-latency cloud gaming.</p>
+            <div class="status-card" aria-live="polite">
+                <div class="status-row">
+                    <span class="status-dot" id="status-dot"></span>
+                    <strong id="provider-status">GFN provider not configured</strong>
+                </div>
+                <p id="status-detail">OpenGecloud is ready for platform checks. A GeForce NOW session adapter still requires NVIDIA-authorized client access.</p>
+            </div>
+            <div class="actions">
+                <button id="connect-button" class="primary" type="button">Check GFN connection</button>
+                <button id="diagnostics-button" class="secondary" type="button">Device diagnostics</button>
+            </div>
+        </section>
+        <section class="diagnostics" id="diagnostics" hidden>
+            <div class="section-heading">
+                <h2>Device diagnostics</h2>
+                <span>LOCAL CHECKS</span>
+            </div>
+            <div class="diag-grid">
+                <div class="diag-item"><span>Platform</span><strong id="diag-platform">Checking…</strong></div>
+                <div class="diag-item"><span>Web runtime</span><strong id="diag-runtime">Checking…</strong></div>
+                <div class="diag-item"><span>Gamepad API</span><strong id="diag-gamepad">Checking…</strong></div>
+                <div class="diag-item"><span>Network</span><strong id="diag-network">Checking…</strong></div>
+                <div class="diag-item"><span>Display</span><strong id="diag-display">Checking…</strong></div>
+                <div class="diag-item"><span>Input</span><strong id="diag-input">Remote / pointer</strong></div>
+            </div>
+        </section>
+        <footer>
+            <span>Independent client foundation</span>
+            <span>TV remote · USB mouse · gamepad-ready</span>
+        </footer>
+    </main>
+</body>
+</html>
