@@ -14,7 +14,7 @@ OpenGecloud is a TV-first client, not a browser launcher. The WGT shell owns TV 
 
 ## No Chromium browser experience
 
-The app does not launch a Chromium executable, expose browser chrome, or navigate to play.geforcenow.com. It is a TV WGT and therefore runs under the Samsung Tizen Web Runtime supplied by the television. Avoiding a browser UI is achievable in a WGT; bypassing the WRT itself is not.
+The WGT does not launch a Chromium executable or expose browser chrome inside its own UI. Its official-GFN action uses Tizen Application Control to request opening play.geforcenow.com in the TV's registered external browser. Browser compatibility is not guaranteed. The WGT itself still runs under Samsung's supplied Tizen Web Runtime; bypassing the WRT is not possible for a WGT.
 
 ## Session state machine
 
