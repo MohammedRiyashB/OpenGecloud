@@ -26,7 +26,11 @@ The API-definition guide and C wrapper expose the following groups:
 | Application lifecycle | GfnRegisterExitCallback, GfnRegisterPauseCallback, GfnRegisterSaveCallback, GfnAppReady, GfnTerminateSession | GFN game seat |
 | Session/client callbacks | GfnRegisterSessionInitCallback, GfnRegisterClientInfoCallback, GfnRegisterNetworkStatusCallback | GFN game seat |
 
+The C wrapper also provides GfnGetTrustedCloud and GfnGetOpenCloud convenience functions around cloud-type detection. Wrapper naming differs slightly from the underlying Runtime C API (for example, GfnInitializeSdk wraps the runtime initialization API).
+
 The SDK 5.0 release notes say the older GfnGetPartnerData is removed in favor of GfnGetPartnerSecureData. The old title setup/exit/install-callback APIs are also removed; title setup and teardown are handled by GFN.
+
+A legacy comment in GfnSdk.h mentions a StartStream flow, but the Release 5.0 Runtime C API header, wrapper API reference and API-definition guide do not provide a documented consumer stream-start/receive API contract. That comment is not a supported client API specification.
 
 ## Cloud Check REST endpoint
 
