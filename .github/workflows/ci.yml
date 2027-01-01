@@ -1,0 +1,44 @@
+name: OpenGecloud CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  core-and-shell:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure C++ core
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DOPENGECLOUD_BUILD_TESTS=ON
+
+      - name: Build C++ core
+        run: cmake --build build --parallel 2
+
+      - name: Run unit tests
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check tizen/app/js/platform.js
+          node --check tizen/app/js/app.js
+
+      - name: Validate WGT manifest
+        run: python3 -c "import xml.etree.ElementTree as ET; ET.parse('tizen/app/config.xml'); print('config.xml: valid XML')"
+
+      - name: Validate shell script
+        run: sh -n scripts/package-tizen.sh
+
+      - name: Upload source package
+        uses: actions/upload-artifact@v4
+        with:
+          name: OpenGecloud-Tizen-shell-source
+          path: tizen/app/
