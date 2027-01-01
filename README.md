@@ -21,7 +21,7 @@ It does not document a general-purpose consumer-client API for a third-party Tiz
 
 The NVIDIA SDK's published build platforms are Windows x86/x64 and Linux x64. The gfnTizen enum value in its header describes a client OS reported to a game running inside GFN; it does not make the Runtime SDK a Tizen build target. The published GFN deep-link flow opens the official GFN web application in a supported browser; Tizen 5.5 is not listed in its browser requirements.
 
-OpenGecloud therefore keeps the Tizen client separate, adds an optional Linux x64 NVIDIA Runtime SDK probe, and generates documented deep-link URLs without launching the TV browser. It does not invent consumer login endpoints, private signaling messages, or stream protocols.
+OpenGecloud therefore keeps the Tizen client separate and uses Samsung Tizen's documented application-control API to request opening the official GFN website in the TV's registered browser. This is an official-client handoff, not a custom stream receiver. The TV browser may be unsupported (the user's Tizen 5.5 browser is Chromium 69, below NVIDIA's published Chrome 77 minimum). The optional Linux x64 NVIDIA Runtime SDK probe remains separate. OpenGecloud does not invent consumer login endpoints, private signaling messages, or stream protocols.
 
 Read the full NVIDIA SDK 5.0 source audit (docs/NVIDIA_GFN_SDK_5.0_AUDIT.md) and integration design (docs/NVIDIA_GFN_SDK_INTEGRATION.md).
 
@@ -70,4 +70,4 @@ The Tizen SDK and developer-owned signing profile are required to produce a sign
 
 ## Status
 
-The C++ core and TV shell are a buildable foundation, not a working GFN streaming client. Real consumer sign-in, library retrieval, session provisioning, streaming transport, hardware decode, audio, and controller forwarding remain unimplemented pending an NVIDIA-authorized consumer-client integration and physical-TV validation.
+The C++ core and TV shell provide an official-website handoff, not a working GFN streaming client. The external browser's compatibility with NVIDIA GFN is not guaranteed. Real consumer sign-in, library retrieval, session provisioning, streaming transport, hardware decode, audio, and controller forwarding remain unimplemented pending an NVIDIA-authorized consumer-client integration and physical-TV validation.
