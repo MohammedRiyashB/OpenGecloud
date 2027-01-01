@@ -1,0 +1,6 @@
+/build/
+/dist/
+*.wgt
+*.tpk
+*.log
+.DS_Store
