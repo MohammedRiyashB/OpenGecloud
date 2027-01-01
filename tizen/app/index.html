@@ -3,10 +3,11 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'">
     <title>OpenGecloud</title>
     <link rel="stylesheet" href="css/app.css">
     <script src="js/platform.js"></script>
+    <script src="js/wasm-loader.js"></script>
     <script src="js/app.js" defer></script>
 </head>
 <body>
@@ -39,10 +40,10 @@
             <div class="diag-grid">
                 <div class="diag-item"><span>Platform</span><strong id="diag-platform">Checking…</strong></div>
                 <div class="diag-item"><span>Web runtime</span><strong id="diag-runtime">Checking…</strong></div>
+                <div class="diag-item"><span>C++ runtime</span><strong id="diag-core">Checking…</strong></div>
                 <div class="diag-item"><span>Gamepad API</span><strong id="diag-gamepad">Checking…</strong></div>
                 <div class="diag-item"><span>Network</span><strong id="diag-network">Checking…</strong></div>
                 <div class="diag-item"><span>Display</span><strong id="diag-display">Checking…</strong></div>
-                <div class="diag-item"><span>Input</span><strong id="diag-input">Remote / pointer</strong></div>
             </div>
         </section>
         <footer>
