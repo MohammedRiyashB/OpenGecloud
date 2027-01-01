@@ -1,6 +1,6 @@
 name: OpenGecloud CI
 
-'on':
+on:
   push:
     branches: [main]
   pull_request:
@@ -12,9 +12,7 @@ permissions:
 
 jobs:
   core-and-shell:
-    name: Build and validate
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -38,3 +36,9 @@ jobs:
 
       - name: Validate shell script
         run: sh -n scripts/package-tizen.sh
+
+      - name: Upload source package
+        uses: actions/upload-artifact@v4
+        with:
+          name: OpenGecloud-Tizen-shell-source
+          path: tizen/app/
